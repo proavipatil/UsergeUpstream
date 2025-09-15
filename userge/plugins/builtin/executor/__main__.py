@@ -478,6 +478,7 @@ class Term:
     async def _worker(self) -> None:
         if self._cancelled or self._finished:
             return
+        # Fixed for Python 3.11 compatibility
         await asyncio.wait([asyncio.create_task(self._read_stdout()), asyncio.create_task(self._read_stderr())])
         await self._process.wait()
         self._finish()
